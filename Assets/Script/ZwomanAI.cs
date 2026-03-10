@@ -29,8 +29,6 @@ public class ZwomanAI : MonoBehaviour, IDamageable
     private Animator animator;
     private Rigidbody2D rb;
     private Collider2D col;
-
-    // 🔽 ADDED (Loot Drop)
     private LootDrop lootDrop;
 
     private int currentHealth;
@@ -40,10 +38,8 @@ public class ZwomanAI : MonoBehaviour, IDamageable
 
     private Vector2 moveDir;
 
-    // ✅ REQUIRED BY IDamageable
     public bool IsDead => isDead;
 
-    // ✅ Player controller reference (for kill count)
     private PlayerController playerController;
 
     void Awake()
@@ -51,8 +47,6 @@ public class ZwomanAI : MonoBehaviour, IDamageable
         animator = GetComponent<Animator>();
         rb = GetComponent<Rigidbody2D>();
         col = GetComponent<Collider2D>();
-
-        // 🔽 ADDED
         lootDrop = GetComponent<LootDrop>();
 
         if (audioSource == null)
@@ -60,20 +54,25 @@ public class ZwomanAI : MonoBehaviour, IDamageable
 
         currentHealth = maxHealth;
 
-        // Auto-find player
-        if (player == null)
-        {
-            GameObject p = GameObject.FindGameObjectWithTag("Player");
-            if (p != null)
-                player = p.transform;
-        }
+        FindPlayer();
+    }
 
-        if (player != null)
+    void FindPlayer()
+    {
+        GameObject p = GameObject.FindGameObjectWithTag("Player");
+        if (p != null)
+        {
+            player = p.transform;
             playerController = player.GetComponent<PlayerController>();
+        }
     }
 
     void Update()
     {
+        // 🔧 Fix for scene changes
+        if (player == null)
+            FindPlayer();
+
         if (isDead || player == null)
         {
             StopWalkSound();
@@ -84,7 +83,6 @@ public class ZwomanAI : MonoBehaviour, IDamageable
 
         float distance = Vector2.Distance(transform.position, player.position);
 
-        // Outside chase radius
         if (distance > chaseRange)
         {
             StopWalkSound();
@@ -93,16 +91,13 @@ public class ZwomanAI : MonoBehaviour, IDamageable
             return;
         }
 
-        // Chase
         moveDir = (player.position - transform.position).normalized;
         animator.SetBool("isWalking", true);
         PlayWalkSound();
 
-        // Flip sprite
         if (moveDir.x != 0)
             transform.localScale = new Vector3(Mathf.Sign(moveDir.x), 1f, 1f);
 
-        // Attack
         if (distance <= attackRange && canAttack)
             Attack();
     }
@@ -131,7 +126,6 @@ public class ZwomanAI : MonoBehaviour, IDamageable
         canAttack = true;
     }
 
-    // 🎯 Animation Event
     public void DealDamage()
     {
         if (isDead || player == null) return;
@@ -144,7 +138,6 @@ public class ZwomanAI : MonoBehaviour, IDamageable
         }
     }
 
-    // 💥 Player damages Zwoman
     public void TakeDamage(int damage)
     {
         if (isDead) return;
@@ -163,7 +156,6 @@ public class ZwomanAI : MonoBehaviour, IDamageable
 
         isDead = true;
 
-        // 🎁 ADDED — DROP LOOT
         if (lootDrop != null)
             lootDrop.DropLoot();
 
@@ -175,7 +167,6 @@ public class ZwomanAI : MonoBehaviour, IDamageable
 
         animator.SetBool("isDead", true);
 
-        // Register kill
         if (playerController != null)
             playerController.RegisterZombieKill();
 
@@ -187,7 +178,6 @@ public class ZwomanAI : MonoBehaviour, IDamageable
         Destroy(gameObject);
     }
 
-    // 🔊 Walk audio
     void PlayWalkSound()
     {
         if (audioSource == null || walkClip == null) return;
@@ -222,10 +212,10 @@ public class ZwomanAI : MonoBehaviour, IDamageable
 #if UNITY_EDITOR
     void OnDrawGizmosSelected()
     {
-        Gizmos.color = Color.yellow; // Chase range
+        Gizmos.color = Color.yellow;
         Gizmos.DrawWireSphere(transform.position, chaseRange);
 
-        Gizmos.color = Color.red; // Attack range
+        Gizmos.color = Color.red;
         Gizmos.DrawWireSphere(transform.position, attackRange);
     }
 #endif

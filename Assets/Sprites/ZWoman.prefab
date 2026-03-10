@@ -13,9 +13,9 @@ GameObject:
   - component: {fileID: 7146800304155193532}
   - component: {fileID: 9080533163172228017}
   - component: {fileID: 1288117996819864921}
-  - component: {fileID: 6543074286820456336}
   - component: {fileID: 4547546916281738748}
   - component: {fileID: 2829494316498370841}
+  - component: {fileID: 972282374915340024}
   m_Layer: 8
   m_Name: ZWoman
   m_TagString: Zombie
@@ -131,13 +131,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b698c561e21e53d4195ec2e5d49687ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootDrop
-  lootTable:
-  - prefab: {fileID: 7716667568798516294, guid: 787f620311175284f92d948f2e20df14, type: 3}
-    dropChance: 0
-  - prefab: {fileID: 2145670990928232916, guid: c9405a2e9ec77ab4e885d7db17882531, type: 3}
-    dropChance: 0.037
-  - prefab: {fileID: 4047545780348217917, guid: 00da1ccc89aaf734ab4c99a1bb53f47e, type: 3}
-    dropChance: 0.014
+  ammo: {fileID: 7716667568798516294, guid: 787f620311175284f92d948f2e20df14, type: 3}
+  bandage: {fileID: 2145670990928232916, guid: c9405a2e9ec77ab4e885d7db17882531, type: 3}
+  medkit: {fileID: 4047545780348217917, guid: 00da1ccc89aaf734ab4c99a1bb53f47e, type: 3}
+  nothingChance: 50
+  ammoChance: 30
+  bandageChance: 15
+  medkitChance: 5
+  dropRadius: 0.5
 --- !u!50 &1288117996819864921
 Rigidbody2D:
   serializedVersion: 5
@@ -165,43 +166,6 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
---- !u!70 &6543074286820456336
-CapsuleCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3868221567910616088}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 0
-  m_UsedByEffector: 1
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_Size: {x: 0.9375, y: 1.9375}
-  m_Direction: 0
 --- !u!114 &4547546916281738748
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -323,3 +287,58 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!60 &972282374915340024
+PolygonCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3868221567910616088}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 0.65625, y: 2}
+    newSize: {x: 0.21, y: 0.64}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Points:
+    m_Paths:
+    - - {x: -0.140625, y: 1}
+      - {x: -0.265625, y: 0.875}
+      - {x: -0.328125, y: 0.28125}
+      - {x: -0.328125, y: -0.5625}
+      - {x: -0.234375, y: -1}
+      - {x: 0.328125, y: -1}
+      - {x: 0.328125, y: 0.96875}
+      - {x: 0.265625, y: 1}
+  m_UseDelaunayMesh: 1

@@ -40,33 +40,39 @@ public class ZombieAI : MonoBehaviour, IDamageable
     public bool IsDead => isDead;
 
     private PlayerController playerController;
-    private LootDrop lootDrop; // ✅ NEW
+    private LootDrop lootDrop;
 
     void Awake()
     {
         animator = GetComponent<Animator>();
         rb = GetComponent<Rigidbody2D>();
         col = GetComponent<Collider2D>();
-        lootDrop = GetComponent<LootDrop>(); // ✅ NEW
+        lootDrop = GetComponent<LootDrop>();
 
         if (!audioSource)
             audioSource = GetComponent<AudioSource>();
 
         currentHealth = maxHealth;
 
-        // Auto-find player
-        if (!player)
-        {
-            GameObject p = GameObject.FindGameObjectWithTag("Player");
-            if (p) player = p.transform;
-        }
+        FindPlayer();
+    }
 
-        if (player)
+    void FindPlayer()
+    {
+        GameObject p = GameObject.FindGameObjectWithTag("Player");
+        if (p)
+        {
+            player = p.transform;
             playerController = player.GetComponent<PlayerController>();
+        }
     }
 
     void Update()
     {
+        // 🔧 Always ensure player reference exists (important for scene changes)
+        if (!player)
+            FindPlayer();
+
         if (isDead || !player)
         {
             StopWalkAudio();
@@ -77,7 +83,6 @@ public class ZombieAI : MonoBehaviour, IDamageable
 
         float distance = Vector2.Distance(transform.position, player.position);
 
-        // ❌ Outside chase radius
         if (distance > chaseRange)
         {
             moveDir = Vector2.zero;
@@ -86,16 +91,13 @@ public class ZombieAI : MonoBehaviour, IDamageable
             return;
         }
 
-        // ✅ Chase player
         moveDir = (player.position - transform.position).normalized;
         animator.SetBool("isWalking", true);
         PlayWalkAudio();
 
-        // Flip sprite
         if (moveDir.x != 0)
             transform.localScale = new Vector3(Mathf.Sign(moveDir.x), 1f, 1f);
 
-        // Attack
         if (distance <= attackRange && canAttack)
             Attack();
     }
@@ -128,7 +130,6 @@ public class ZombieAI : MonoBehaviour, IDamageable
         canAttack = true;
     }
 
-    // 🎯 Animation Event
     public void DealDamage()
     {
         if (isDead || !playerController) return;
@@ -137,7 +138,6 @@ public class ZombieAI : MonoBehaviour, IDamageable
             playerController.TakeDamage(attackDamage);
     }
 
-    // 💥 Player damages zombie
     public void TakeDamage(int damage)
     {
         if (isDead) return;
@@ -165,7 +165,6 @@ public class ZombieAI : MonoBehaviour, IDamageable
         if (audioSource && deathClip)
             audioSource.PlayOneShot(deathClip);
 
-        // ✅ DROP LOOT HERE (FIX)
         if (lootDrop != null)
             lootDrop.DropLoot();
 
@@ -180,7 +179,6 @@ public class ZombieAI : MonoBehaviour, IDamageable
         Destroy(gameObject);
     }
 
-    // 🔊 Walk audio
     void PlayWalkAudio()
     {
         if (!audioSource || !walkClip) return;

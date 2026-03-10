@@ -5,6 +5,8 @@ TagManager:
   serializedVersion: 3
   tags:
   - Zombie
+  - Wall
+  - Ground
   layers:
   - Default
   - TransparentFX
@@ -17,8 +19,8 @@ TagManager:
   - Zwoman
   - Player
   - Bullet
-  - 
-  - 
+  - zombieman
+  - boss_summoner
   - 
   - 
   - 

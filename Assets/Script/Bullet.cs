@@ -21,7 +21,7 @@ public class Bullet : MonoBehaviour
         if (dmg != null)
         {
             dmg.TakeDamage(damage);
-            Destroy(gameObject);
+            Destroy(gameObject);    
             return;
         }
 
